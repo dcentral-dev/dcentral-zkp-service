@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  dcentral-zkp-service:
+    build: ..
+    image: dcentral-zkp-service:latest
+    container_name: dcentral-zkp-service-production
+    ports:
+      - "8080:8080"
+    environment:
+      - LOG_LEVEL=info
+    # Add lab-specific configuration

@@ -1,0 +1,95 @@
+module:
+  name: zkp-service
+  version: "0.1.0"
+  description: "Zero-Knowledge Proof service for privacy-preserving identity"
+  category: identity
+  tier: development
+  
+  authors:
+    - name: "D-Central Team"
+      email: "dev@dcentral.tech"
+  
+  license: "Apache-2.0"
+  
+  repository:
+    type: git
+    url: "https://github.com/dcentral-tech/dcentral-zkp-service"
+
+dependencies:
+  required: []
+  optional: []
+
+deployment:
+  docker:
+    image: "ghcr.io/dcentral-tech/dcentral-zkp-service"
+    tags:
+      - latest
+      - "0.1.0"
+  
+  kubernetes:
+    chart: "helm/dcentral-zkp-service"
+    namespace: "dcentral-identity"
+  
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+    - name: metrics
+      port: 9090
+      protocol: TCP
+  
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "512Mi"
+    limits:
+      cpu: "2000m"
+      memory: "2Gi"
+
+configuration:
+  environment:
+    - name: LOG_LEVEL
+      default: "info"
+    - name: PORT
+      default: "8080"
+
+testing:
+  unit: "make test-unit"
+  integration: "make test-integration"
+  
+  labs:
+    - number: "01"
+      name: "Standalone Deployment"
+      duration: "30-60m"
+    - number: "02"
+      name: "External Dependencies"
+      duration: "45-90m"
+    - number: "03"
+      name: "Advanced Features"
+      duration: "60-120m"
+    - number: "04"
+      name: "SSO Integration"
+      duration: "90-120m"
+    - number: "05"
+      name: "DID Integration"
+      duration: "90-150m"
+    - number: "06"
+      name: "Production Deployment"
+      duration: "120-180m"
+
+monitoring:
+  metrics:
+    endpoint: "/metrics"
+    port: 9090
+  
+  healthcheck:
+    endpoint: "/health"
+    interval: 10s
+    timeout: 5s
+
+integration:
+  provides:
+    - description: "Module capabilities"
+  
+  requires:
+    - description: "Required integrations"
